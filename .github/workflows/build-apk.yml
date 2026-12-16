@@ -44,18 +44,22 @@ jobs:
       - name: Prepare bubblewrap toolchain
         run: |
           rm -f ~/.bubblewrap/config.json
-          printf 'Y\nY\nY\n' | bubblewrap doctor || true
-          cat ~/.bubblewrap/config.json || true
+          printf 'Y\nY\ny\n' | bubblewrap doctor || true
+          ls -la ~/.bubblewrap || true
+          if [ -d "$HOME/.bubblewrap/jdk" ]; then JDK="$HOME/.bubblewrap/jdk"; else JDK="$JAVA_HOME"; fi
+          if [ -d "$HOME/.bubblewrap/android_sdk" ]; then SDK="$HOME/.bubblewrap/android_sdk"; else SDK="$ANDROID_SDK_ROOT"; fi
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JDK" "$SDK" > ~/.bubblewrap/config.json
+          cat ~/.bubblewrap/config.json
 
       - name: Build TWA packages
         working-directory: twa
         run: |
-          printf 'Y\nY\narqami12345\narqami12345\n' | bubblewrap build --skipPwaValidation
+          printf 'y\ny\narqami12345\narqami12345\narqami12345\n' | bubblewrap build --skipPwaValidation
 
       - name: Publish release with APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.3
+          tag_name: v1.0.4
           name: Arqami Mumtea APK
           body: Signed Android package for أرقامي الممتعة (TWA)
           files: |
