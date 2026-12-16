@@ -41,14 +41,21 @@ jobs:
             -storepass arqami12345 -keypass arqami12345 \
             -dname "CN=Arqami Mumtea, OU=App, O=Arqami, L=Cairo, ST=Cairo, C=EG"
 
+      - name: Configure bubblewrap
+        run: |
+          mkdir -p ~/.bubblewrap
+          printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JAVA_HOME" "$ANDROID_SDK_ROOT" > ~/.bubblewrap/config.json
+          cat ~/.bubblewrap/config.json
+
       - name: Build TWA packages
         working-directory: twa
-        run: bubblewrap build --skipPwaValidation
+        run: |
+          printf 'arqami12345\narqami12345\n' | bubblewrap build --skipPwaValidation
 
       - name: Publish release with APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.1
+          tag_name: v1.0.2
           name: Arqami Mumtea APK
           body: Signed Android package for أرقامي الممتعة (TWA)
           files: |
