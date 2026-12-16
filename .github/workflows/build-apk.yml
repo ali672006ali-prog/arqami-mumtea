@@ -41,25 +41,26 @@ jobs:
             -storepass arqami12345 -keypass arqami12345 \
             -dname "CN=Arqami Mumtea, OU=App, O=Arqami, L=Cairo, ST=Cairo, C=EG"
 
-      - name: Prepare bubblewrap toolchain
+      - name: Configure bubblewrap
         run: |
-          rm -f ~/.bubblewrap/config.json
-          printf 'Y\nY\ny\n' | bubblewrap doctor || true
-          ls -la ~/.bubblewrap || true
-          if [ -d "$HOME/.bubblewrap/jdk" ]; then JDK="$HOME/.bubblewrap/jdk"; else JDK="$JAVA_HOME"; fi
-          if [ -d "$HOME/.bubblewrap/android_sdk" ]; then SDK="$HOME/.bubblewrap/android_sdk"; else SDK="$ANDROID_SDK_ROOT"; fi
+          SDK="${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}"
+          JDK="${JAVA_HOME}"
+          echo "SDK=$SDK"
+          echo "JDK=$JDK"
+          ls "$SDK" || true
+          mkdir -p ~/.bubblewrap
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JDK" "$SDK" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
 
       - name: Build TWA packages
         working-directory: twa
         run: |
-          printf 'y\ny\narqami12345\narqami12345\narqami12345\n' | bubblewrap build --skipPwaValidation
+          printf 'arqami12345\narqami12345\n' | bubblewrap build --skipPwaValidation
 
       - name: Publish release with APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.4
+          tag_name: v1.0.5
           name: Arqami Mumtea APK
           body: Signed Android package for أرقامي الممتعة (TWA)
           files: |
