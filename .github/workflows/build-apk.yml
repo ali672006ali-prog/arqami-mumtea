@@ -48,6 +48,7 @@ jobs:
           echo "SDK=$SDK"
           echo "JDK=$JDK"
           ls "$SDK" || true
+          mkdir -p "$SDK/bin"
           mkdir -p ~/.bubblewrap
           printf '{"jdkPath":"%s","androidSdkPath":"%s"}' "$JDK" "$SDK" > ~/.bubblewrap/config.json
           cat ~/.bubblewrap/config.json
@@ -60,7 +61,7 @@ jobs:
       - name: Publish release with APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.5
+          tag_name: v1.0.6
           name: Arqami Mumtea APK
           body: Signed Android package for أرقامي الممتعة (TWA)
           files: |
