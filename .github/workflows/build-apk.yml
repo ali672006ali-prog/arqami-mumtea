@@ -56,12 +56,12 @@ jobs:
       - name: Build TWA packages
         working-directory: twa
         run: |
-          printf 'Y\n1.0.0\narqami12345\narqami12345\narqami12345\n' | bubblewrap build --skipPwaValidation
+          printf 'Y\nY\nY\n1.0.0\n1.0.0\n1\narqami12345\narqami12345\narqami12345\narqami12345\n' | bubblewrap build --skipPwaValidation
 
       - name: Publish release with APK
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v1.0.8
+          tag_name: v1.0.9
           name: Arqami Mumtea APK
           body: Signed Android package for أرقامي الممتعة (TWA)
           files: |
